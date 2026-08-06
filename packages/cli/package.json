@@ -1,0 +1,33 @@
+{
+  "name": "@snowy7/snist",
+  "version": "0.2.0",
+  "description": "Publish versioned HTML plans to snist.dev",
+  "homepage": "https://snist.dev",
+  "keywords": ["cli", "html", "plans", "publishing", "snist", "versioning"],
+  "author": "snowy7",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "snist": "dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts --clean",
+    "test": "vitest run --passWithNoTests",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "devDependencies": {
+    "@snist/contracts": "workspace:*",
+    "@types/node": "latest",
+    "commander": "latest",
+    "tsup": "latest",
+    "typescript": "~6.0.2",
+    "vitest": "latest"
+  }
+}

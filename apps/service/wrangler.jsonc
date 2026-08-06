@@ -1,0 +1,70 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "snist",
+  "main": "src/worker/index.ts",
+  "compatibility_date": "2026-08-05",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "snist.dev/*", "zone_name": "snist.dev" },
+    { "pattern": "*.snist.dev/*", "zone_name": "snist.dev" }
+  ],
+  "secrets": {
+    "required": ["BETTER_AUTH_SECRET", "BOOTSTRAP_API_KEY"]
+  },
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "snist",
+      "database_id": "6af76e7a-b6eb-4add-8df2-22c18ed56942",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "PLANS",
+      "bucket_name": "snist-plans"
+    },
+    {
+      "binding": "MEDIA",
+      "bucket_name": "snist-media"
+    }
+  ],
+  "ratelimits": [
+    {
+      "name": "AUTH_RATE_LIMITER",
+      "namespace_id": "24001",
+      "simple": { "limit": 20, "period": 60 }
+    },
+    {
+      "name": "UPLOAD_RATE_LIMITER",
+      "namespace_id": "24002",
+      "simple": { "limit": 60, "period": 60 }
+    }
+  ],
+  "vars": {
+    "APP_ORIGIN": "https://snist.dev",
+    "MEDIA_ORIGIN": "https://media.snist.dev",
+    "PLAN_HOST_SUFFIX": ".snist.dev",
+    "MAX_HTML_BYTES": "2097152",
+    "MAX_MEDIA_BYTES": "26214400"
+  },
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.1
+    }
+  }
+}

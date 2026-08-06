@@ -1,0 +1,20 @@
+{
+  "name": "snist-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "scripts": {
+    "build": "pnpm --filter @snist/service build && pnpm --filter @snowy7/snist build",
+    "cf-types": "pnpm --filter @snist/service cf-types",
+    "deploy": "pnpm --filter @snist/service build && pnpm --filter @snist/service run deploy",
+    "lint": "eslint .",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "latest",
+    "eslint": "latest",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "latest"
+  }
+}
