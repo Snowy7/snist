@@ -35,6 +35,9 @@ R2. Stable URLs are always revalidated; numbered versions are immutable and can
 be cached for a year. Plans are public, while uploads and management require an
 API key.
 
+Published plans may run inline or HTTPS-hosted JavaScript on their isolated
+per-plan subdomain. Only publish HTML and scripts you trust.
+
 ## CLI
 
 Run the published CLI without installing it globally:

@@ -7,7 +7,7 @@ const htmlV1 = "<!doctype html><html><head><title>Plan</title></head><body><h1>V
 const htmlV2 = "<!doctype html><html><head><title>Plan</title></head><body><h1>Version two</h1></body></html>";
 
 describe("plan publishing", () => {
-  it("publishes exact HTML with an isolated public origin", async () => {
+  it("publishes exact interactive HTML on an isolated public origin", async () => {
     const upload = await uploadPlan(htmlV1);
     expect(upload.response.status).toBe(201);
 
@@ -15,8 +15,10 @@ describe("plan publishing", () => {
     expect(published.status).toBe(200);
     expect(await published.text()).toBe(htmlV1);
     expect(published.headers.get("x-snist-plan-version")).toBe("1");
-    expect(published.headers.get("content-security-policy")).toContain("script-src 'none'");
-    expect(published.headers.get("content-security-policy")).toContain("sandbox allow-downloads");
+    const securityPolicy = published.headers.get("content-security-policy");
+    expect(securityPolicy).toContain("script-src 'unsafe-inline' blob: https:");
+    expect(securityPolicy).toContain("connect-src https: wss:");
+    expect(securityPolicy).toContain("sandbox allow-downloads allow-same-origin allow-scripts");
   });
 
   it("keeps pinned versions immutable while latest advances", async () => {
